@@ -9,18 +9,39 @@
     "@servoy/fullcalendarcomponent2": {
       "projectType": "library",
       "root": "projects/fullcalendarcomponent2",
-      "sourceRoot": "projects/fullcalendarcomponent2/src",
+      "sourceRoot": "projects/fullcalendarcomponent2",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/fullcalendarcomponent2/tsconfig.lib.json",
-            "project": "projects/fullcalendarcomponent2/ng-package.json"
+            "outputPath": "dist/servoy/fullcalendarcomponent2",
+            "assets": [
+              "projects/fullcalendarcomponent2/assets"
+            ],
+            "allowedNonPeerDependencies": [
+              "fullcalendar",
+              "fullcalendar-scheduler",
+              "@fullcalendar/angular",
+              "@fullcalendar/angular-scheduler",
+              "@fullcalendar/format-luxon3",
+              "@fullcalendar/google-calendar",
+              "@fullcalendar/icalendar",
+              "@fullcalendar/rrule",
+              "bootstrap",
+              "temporal-polyfill",
+              "bootstrap-icons",
+              "ical.js",
+              "rrule"
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/fullcalendarcomponent2/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
             }
           }
         },
